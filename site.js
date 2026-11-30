@@ -156,6 +156,7 @@
     'category',
     'horsepower',
     'photos',
+    'card_photo',
     'min_age',
     ...FORMULAS.flatMap(([key]) => [`price_${key}`, `offers_${key}`]),
   ].join(',');
@@ -168,7 +169,8 @@
     return Number.isInteger(amount) ? `${amount} €` : `${amount.toFixed(2).replace('.', ',')} €`;
   };
 
-  const firstPhoto = (vehicle) => (Array.isArray(vehicle.photos) && vehicle.photos[0]) || null;
+  // La photo de la carte (choisie dans l'admin), sinon la 1re photo de la fiche.
+  const firstPhoto = (vehicle) => vehicle.card_photo || (Array.isArray(vehicle.photos) && vehicle.photos[0]) || null;
 
   function priceOf(vehicle) {
     for (const [key, unit] of FORMULAS) {
