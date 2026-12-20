@@ -94,14 +94,14 @@
         <div class="choices">
           <a class="choice" href="#vehicules">
             <!-- Volant : vous prenez le volant -->
-            <span class="choice-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2V21M9.8 12H3M14.2 12H21"/></svg></span>
+            <span class="choice-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="7.1"/><circle cx="12" cy="12.6" r="2.3"/><circle cx="12" cy="12.6" r=".5" fill="currentColor"/><path d="M9.8 12.2 5 10.8M14.2 12.2l4.8-1.4M12 14.9v4.2"/></svg></span>
             <strong>Sans chauffeur</strong>
             <span>Vous prenez le volant</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="choice" href="#chauffeur">
-            <!-- Casquette de chauffeur : on vous conduit -->
-            <span class="choice-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5C3.5 7.9 7.3 5.5 12 5.5s8.5 2.4 8.5 6"/><path d="M3.5 11.5h17v2.2a1.3 1.3 0 0 1-1.3 1.3H4.8a1.3 1.3 0 0 1-1.3-1.3z"/><path d="M7 15c.6 2.1 2.6 3.5 5 3.5h4.5"/><path d="M11 8.6h2"/></svg></span>
+            <!-- Une personne (rond + demi-cercle) : on vous conduit -->
+            <span class="choice-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.5a7.2 7.2 0 0 1 14.4 0"/></svg></span>
             <strong>Avec chauffeur</strong>
             <span>On vous conduit</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -110,33 +110,32 @@
       </div>
     </section>
 
-    <!-- Comment ça marche, puis « À prévoir » en une ligne discrète -->
+    <!-- Comment ça marche : une frise en 3 étapes courtes (« À prévoir » est plus bas, après les voitures) -->
     <section class="section" id="comment">
       <div class="wrap">
         <div class="section-top reveal">
           <div>
             <p class="eyebrow"><span class="dot"></span>Comment ça marche</p>
-            <h2 class="section-title"><span class="line"><span>Trois étapes,</span></span><span class="line"><span>c’est tout.</span></span></h2>
+            <h2 class="section-title"><span class="line"><span>Réservé</span></span><span class="line"><span>en 3 étapes.</span></span></h2>
           </div>
         </div>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-num">01</span>
-            <h3>Vos dates</h3>
-            <p>Choisissez votre voiture, votre départ et votre retour : le matin de 9 h à 12 h, ou le soir de 17 h à 20 h.</p>
+        <ol class="timeline reveal">
+          <li class="tl-step">
+            <span class="tl-num">1</span>
+            <h3>Choisissez</h3>
+            <p>Votre voiture et vos dates : départ le matin ou le soir.</p>
           </li>
-          <li class="step reveal">
-            <span class="step-num">02</span>
-            <h3>Votre demande</h3>
-            <p>Un acompte de 30 % est bloqué sur votre carte. Il n’est prélevé que si l’agence accepte, sinon il est libéré.</p>
+          <li class="tl-step">
+            <span class="tl-num">2</span>
+            <h3>Réservez</h3>
+            <p>Acompte de 30&nbsp;% bloqué sur votre carte, prélevé seulement si l’agence accepte.</p>
           </li>
-          <li class="step reveal">
-            <span class="step-num">03</span>
-            <h3>Vos clés</h3>
-            <p>Récupérez votre voiture à Lisses, ou faites-la livrer sur demande. Le solde se règle au retrait.</p>
+          <li class="tl-step">
+            <span class="tl-num">3</span>
+            <h3>Roulez</h3>
+            <p>Vos clés à Lisses, ou livrées sur demande. Le solde se règle au retrait.</p>
           </li>
         </ol>
-        <p class="needs reveal"><strong>À prévoir :</strong> permis depuis au moins 2 ans, pièce d’identité, justificatif de domicile récent, carte bancaire au nom du conducteur. Caution par empreinte bancaire au retrait, âge minimum indiqué sur chaque voiture. <a href="conditions-de-location.html">Conditions de location →</a></p>
       </div>
     </section>
 
@@ -158,6 +157,22 @@
       </div>
     </section>
 
+    <!-- À prévoir : 4 documents en liste à cocher, à part (plus mélangé aux étapes) -->
+    <section class="section section-tight" id="a-prevoir">
+      <div class="wrap">
+        <div class="bring reveal">
+          <h2 class="bring-title">À prévoir pour le retrait</h2>
+          <ul class="bring-list">
+            <li><span class="bring-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span><strong>Permis de conduire</strong>depuis au moins 2 ans</span></li>
+            <li><span class="bring-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span><strong>Pièce d’identité</strong>en cours de validité</span></li>
+            <li><span class="bring-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span><strong>Justificatif de domicile</strong>récent</span></li>
+            <li><span class="bring-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span><strong>Carte bancaire</strong>au nom du conducteur</span></li>
+          </ul>
+          <p class="bring-note">Caution par empreinte bancaire au retrait · âge minimum indiqué sur chaque voiture · <a href="conditions-de-location.html">Conditions de location →</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Avec chauffeur (ancienne page chauffeur.html, qui renvoie ici) : 2 cartes, photos en éventail.
          Photos d'illustration (Unsplash ; le Sprinter noir vient de Pexels, licence libre aussi). -->
     <section class="section" id="chauffeur">
@@ -175,19 +190,19 @@
             <h3>Le jour J, en prestige</h3>
             <p>Profitez de notre flotte de véhicules de prestige : les mariés à l’arrière, notre chauffeur au volant.</p>
             <button class="deck" type="button" aria-expanded="false" aria-label="Écarter les photos : Mercedes Classe G, Mercedes Classe S, Lamborghini Urus">
-              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1648413653877-ade5eefd2f1b?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Mercedes Classe G" loading="lazy"><figcaption>Mercedes Classe G</figcaption></figure>
-              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1629019879059-2a0345f93aea?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Mercedes Classe S" loading="lazy"><figcaption>Mercedes Classe S</figcaption></figure>
-              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1765891771424-7168b298491a?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Lamborghini Urus" loading="lazy"><figcaption>Lamborghini Urus</figcaption></figure>
+              <figure class="deck-card"><img src="https://images.pexels.com/photos/12989552/pexels-photo-12989552.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Mercedes Classe G noire" loading="lazy" style="object-position: 40% 50%"><span class="plate-blur" style="left: 15%; top: 70%; width: 14%; height: 8%" aria-hidden="true"></span><figcaption>Mercedes Classe G</figcaption></figure>
+              <figure class="deck-card"><img src="https://images.pexels.com/photos/18369291/pexels-photo-18369291.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Mercedes Classe S noire" loading="lazy"><figcaption>Mercedes Classe S</figcaption></figure>
+              <figure class="deck-card"><img src="https://images.pexels.com/photos/30874686/pexels-photo-30874686.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Lamborghini Urus" loading="lazy" style="object-position: 50% 62%"><figcaption>Lamborghini Urus</figcaption></figure>
             </button>
           </article>
           <article class="ride reveal">
             <span class="step-num">Déplacements</span>
             <h3>Paris, Orly, Roissy et partout en France</h3>
             <p>Aéroport, gare, rendez-vous ou soirée : on vous dépose à l’heure, avec vos bagages, seul ou en groupe.</p>
-            <button class="deck" type="button" aria-expanded="false" aria-label="Écarter les photos : Mercedes Classe V, Sprinter VIP, intérieur aménagé">
-              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1765461734605-34657fa04db2?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Mercedes Classe V" loading="lazy"><figcaption>Mercedes Classe V</figcaption></figure>
-              <figure class="deck-card"><img src="https://images.pexels.com/photos/19871522/pexels-photo-19871522.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Mercedes Sprinter VIP noir" loading="lazy"><figcaption>Sprinter VIP</figcaption></figure>
-              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1552561018-5fea54c08479?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Intérieur aménagé d’un Sprinter VIP" loading="lazy"><figcaption>Intérieur aménagé</figcaption></figure>
+            <button class="deck" type="button" aria-expanded="false" aria-label="Écarter les photos : Mercedes Classe V de face, intérieur d’un Sprinter VIP, Mercedes Classe V de côté">
+              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1765461734605-34657fa04db2?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Mercedes Classe V noire, de face" loading="lazy"><figcaption>Mercedes Classe V</figcaption></figure>
+              <figure class="deck-card"><img src="https://images.unsplash.com/photo-1552561018-5fea54c08479?w=600&amp;q=75&amp;auto=format&amp;fit=crop" alt="Intérieur d’un Sprinter VIP aménagé, cuir orange" loading="lazy"><figcaption>Sprinter VIP</figcaption></figure>
+              <figure class="deck-card"><img src="https://images.pexels.com/photos/18930823/pexels-photo-18930823.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Mercedes Classe V noire vue de côté, porte ouverte sur un siège VIP en cuir" loading="lazy" style="object-position: 60% 50%"><figcaption>Mercedes Classe V</figcaption></figure>
             </button>
           </article>
         </div>

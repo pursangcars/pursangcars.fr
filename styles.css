@@ -1277,6 +1277,25 @@ a {
   }
 }
 
+/* Puis toute la ligne bouge doucement de gauche à droite, en continu (très légèrement). */
+.flow {
+  animation: flow-sway 6s ease-in-out 2.4s infinite;
+}
+
+/* Part de sa place, va un peu à gauche, puis un peu à droite, et revient : sans à-coup. */
+@keyframes flow-sway {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-16px);
+  }
+  75% {
+    transform: translateX(16px);
+  }
+}
+
 @keyframes flow-line {
   from {
     transform: scaleX(0);
@@ -1750,6 +1769,35 @@ a {
   color: #ffffff;
 }
 
+/* Ancien prix barré en rouge, nouveau prix à côté. */
+.pack-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pack-old {
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2.5px;
+}
+
+.pack.on-dark .pack-old {
+  color: var(--on-band-muted);
+  text-decoration-color: var(--red-on-dark);
+}
+
+/* Téléphone : le prix passe sous l'étiquette (sinon il touche le titre). */
+@media (max-width: 560px) {
+  .pack-price {
+    position: static;
+  }
+}
+
 .pack-list {
   margin: 0;
   padding: 0;
@@ -1959,6 +2007,227 @@ a {
   color: var(--red);
 }
 
+/* ---------- Location : « Comment ça marche » en frise (3 ronds reliés par un trait) ---------- */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 40px);
+  text-align: center;
+}
+
+/* Le trait qui relie les 3 ronds : gris, puis il se remplit de rouge à l'apparition. */
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.timeline::after {
+  right: auto;
+  width: 0;
+  background: var(--red);
+  transition: width 1.4s var(--ease-in-out) 0.3s;
+}
+
+.timeline.visible::after,
+html:not(.js) .timeline::after {
+  width: calc(100% * 2 / 3);
+}
+
+.tl-step {
+  position: relative;
+  z-index: 1;
+}
+
+.tl-num {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #232327, #0b0b0c);
+  box-shadow: 0 0 0 8px var(--bg), 0 12px 24px -12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s var(--ease);
+}
+
+.tl-step:hover .tl-num {
+  transform: translateY(-3px);
+}
+
+.tl-step h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.025em;
+}
+
+.tl-step p {
+  max-width: 26ch;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+/* Téléphone : la frise passe à la verticale, le trait à gauche. */
+@media (max-width: 700px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    text-align: left;
+  }
+
+  /* Un petit trait rouge entre chaque rond (pas après le dernier), qui se dessine vers le bas. */
+  .timeline::before,
+  .timeline::after {
+    display: none;
+  }
+
+  .tl-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 56px;
+    bottom: -26px;
+    width: 2px;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease-in-out) calc(0.3s + var(--n, 0) * 0.5s);
+  }
+
+  .tl-step:nth-child(2) {
+    --n: 1;
+  }
+
+  .timeline.visible .tl-step::after,
+  html:not(.js) .tl-step::after {
+    transform: none;
+  }
+
+  .tl-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+
+  .tl-num {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .tl-step h3 {
+    margin-top: 6px;
+  }
+
+  .tl-step p {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+/* ---------- Location : « À prévoir » en liste à cocher, à part ---------- */
+
+.section-tight {
+  padding-top: 0;
+}
+
+.bring {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: var(--radius-band);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.bring-title {
+  margin: 0 0 18px;
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.025em;
+}
+
+.bring-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bring-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.bring-list strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.bring-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--text);
+}
+
+.bring-check svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bring-note {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.bring-note a {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.bring-note a:hover {
+  color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .bring-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .bring-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Avec chauffeur : 2 cartes côte à côte, avec 3 petites photos en éventail ----------
    Un clic sur les photos les écarte en 3 photos côte à côte ; un 2e clic les regroupe. */
 
@@ -2014,7 +2283,7 @@ a {
   background: #1c1c1f;
   box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.5);
   translate: -50% -50%;
-  transform-origin: 50% 160%;
+  transform-origin: 50% 50%;
   transition: transform 0.7s var(--ease), width 0.7s var(--ease), transform-origin 0.7s var(--ease);
 }
 
@@ -2044,10 +2313,10 @@ a {
   transition: opacity 0.4s ease;
 }
 
-/* Au repos : en éventail, la photo du milieu devant. */
+/* Au repos : en éventail bien ouvert et relevé (pas tassé au milieu), la photo du milieu devant. */
 .deck-card:nth-child(1) {
   z-index: 1;
-  transform: rotate(-13deg);
+  transform: translate(-60%, 0) rotate(-5deg) scale(0.9);
 }
 
 .deck-card:nth-child(2) {
@@ -2061,15 +2330,24 @@ a {
 
 .deck-card:nth-child(3) {
   z-index: 1;
-  transform: rotate(13deg);
+  transform: translate(60%, 0) rotate(5deg) scale(0.9);
 }
 
 .deck:hover .deck-card:nth-child(1) {
-  transform: rotate(-17deg);
+  transform: translate(-66%, -2%) rotate(-7deg) scale(0.92);
 }
 
 .deck:hover .deck-card:nth-child(3) {
-  transform: rotate(17deg);
+  transform: translate(66%, -2%) rotate(7deg) scale(0.92);
+}
+
+/* Plaque d'immatriculation floutée (posée par-dessus la photo, en % de la carte). */
+.plate-blur {
+  position: absolute;
+  border-radius: 3px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background: rgba(60, 60, 62, 0.25);
 }
 
 /* Ouvert : 3 photos côte à côte, bien droites. */
@@ -2103,6 +2381,14 @@ a {
 @media (max-width: 860px) {
   .rides {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Téléphone : l'espace des photos suit leur taille (plus de grand vide dessous). */
+@media (max-width: 560px) {
+  .deck {
+    height: calc((100vw - 80px) * 0.39 + 48px);
+    margin-top: 18px;
   }
 }
 
